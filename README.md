@@ -15,7 +15,7 @@ Open hardware, bare-metal Zig (`0.17.0`) firmware, silicon emulation, and self-h
 
 ### Products
 - [`bsikar/ra8-dap-ereader`](https://github.com/bsikar/ra8-dap-ereader) -- Dual-core RA8P1 6" E-Ink e-reader and portable/desktop DAP firmware and virtual board
-- [`bsikar/ra8-espresso`](https://github.com/bsikar/ra8-espresso) -- Dual-core RA8D2 Gaggia Classic E24 espresso controller firmware and software simulator
+- [`bsikar/espresso-controller`](https://github.com/bsikar/espresso-controller) -- Dual-core RA8D2 Gaggia Classic E24 espresso controller firmware and software simulator
 
 ### Libraries
 - [`bsikar/ra8-target-model`](https://github.com/bsikar/ra8-target-model) -- Renesas RA8/RA4 memory map, bus, device, and seam symbol model in Zig
