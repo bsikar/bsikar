@@ -2,25 +2,29 @@
 
 Electronic Systems Engineering | Computer Science & Cybersecurity
 
-## RA8 Ecosystem
+## RA8 Platform
 
-A full-stack, open-hardware & pure-Zig (`0.17.0`) embedded platform spanning custom 16-layer PCB design, bare-metal firmware, time-travel silicon emulation, and multi-cloud CI/HIL infrastructure:
+Open hardware, bare-metal Zig (`0.17.0`) firmware, silicon emulation, and self-hosted CI/HIL infrastructure for Renesas RA microcontrollers ([all `ra8` repos](https://github.com/search?q=user%3Absikar+topic%3Ara8&type=repositories)):
 
-| Repository | Description |
-| :--- | :--- |
-| [`bsikar/ra8-firmware`](https://github.com/bsikar/ra8-firmware) | Pure-Zig bare-metal firmware for Renesas RA MCUs (`EK-RA8D2`, `FPB-RA8E1`, `FPB-RA4T1`, `RA8P1`): register-level HAL, first-party RTOS/USB/TCP-IP/BLE/TLS stacks, EIL & HIL |
-| [`bsikar/ra8-emulator`](https://github.com/bsikar/ra8-emulator) | Cortex-M85/M55/M33 emulator & time-travel debugger in Zig (Ethos-U55 NPU, GDB/DAP, WebSocket RPC, MCP) |
-| [`bsikar/ra8-hardware`](https://github.com/bsikar/ra8-hardware) | Rev 1.1 RA8P1 6" E-Ink e-reader, audiophile DAP & 12 MP camera open-hardware design (23 KiCad sheets, 16-layer PCB, `ngspice` sims, CNC enclosure) |
-| [`bsikar/ra8-dap-ereader`](https://github.com/bsikar/ra8-dap-ereader) | Dual-core RA8P1 e-reader & audiophile DAP product firmware, board BSP, first-party `fw_os` apps, and 25-IC `ra8-emulator` virtual twin |
-| [`bsikar/ra8-ci`](https://github.com/bsikar/ra8-ci) | Self-hosted multi-tier GitHub Actions scale-set plane (Azure, GCP Spot, Proxmox, Hyper-V), shared Zig cache, telemetry dashboard & leased HIL bench |
-| [`bsikar/ra8-vscode`](https://github.com/bsikar/ra8-vscode) | Lean VS Code companion extension for `ra8-emulator` (DAP debugger, live GLCDC/e-paper board panel, target UART) |
-| [`bsikar/ra8-target-model`](https://github.com/bsikar/ra8-target-model) | Pure-Zig zero-dependency Renesas RA (RA8/RA4) target memory map, bus, device & seam symbol model |
-| [`bsikar/fw-rpc`](https://github.com/bsikar/fw-rpc) | Freestanding zero-heap Zig RPC core shared by `ra8-firmware`, `ra8-emulator`, and `ra8-dap-ereader` |
-| [`bsikar/zig-mcp`](https://github.com/bsikar/zig-mcp) | Zero-dependency pure-Zig Model Context Protocol (MCP 2025-11-25) server SDK (stdio & Streamable HTTP/SSE) |
-| [`bsikar/fw-pdf`](https://github.com/bsikar/fw-pdf) | Standalone freestanding zero-heap Zig PDF 1.7/2.0 & DjVu rendering engine |
-| [`bsikar/fw-translate`](https://github.com/bsikar/fw-translate) | Standalone freestanding zero-heap Zig offline manga/comic translation runtime (Cortex-M85 / Ethos-U55) & model/eval tools |
+### Core & Infrastructure
+- [`bsikar/ra8-firmware`](https://github.com/bsikar/ra8-firmware) -- Bare-metal Zig firmware, register-level HAL, RTOS, networking, storage, and graphics libraries for RA8/RA4 MCUs
+- [`bsikar/ra8-emulator`](https://github.com/bsikar/ra8-emulator) -- Arm Cortex-M85/M55/M33 emulator and time-travel debugger (Ethos-U55 NPU, GDB/DAP, RPC, MCP)
+- [`bsikar/ra8-hardware`](https://github.com/bsikar/ra8-hardware) -- Open-hardware KiCad 10 schematics, PCBs, `ngspice` simulations, and enclosures (RA8P1 e-reader/DAP, RA8D2 espresso controller)
+- [`bsikar/ra8-ci`](https://github.com/bsikar/ra8-ci) -- Self-hosted GitHub Actions scale-set control plane (container, Azure, GCP Spot, Proxmox, Hyper-V), shared Zig cache, and HIL bench orchestrator
+- [`bsikar/ra8-vscode`](https://github.com/bsikar/ra8-vscode) -- VS Code extension for `ra8-emulator` (DAP debugger, live display panel, UART console)
+
+### Products
+- [`bsikar/ra8-dap-ereader`](https://github.com/bsikar/ra8-dap-ereader) -- Dual-core RA8P1 6" E-Ink e-reader and portable/desktop DAP firmware and virtual board
+- [`bsikar/ra8-espresso`](https://github.com/bsikar/ra8-espresso) -- Dual-core RA8D2 Gaggia Classic E24 espresso controller firmware and software simulator
+
+### Libraries
+- [`bsikar/ra8-target-model`](https://github.com/bsikar/ra8-target-model) -- Renesas RA8/RA4 memory map, bus, device, and seam symbol model in Zig
+- [`bsikar/fw-rpc`](https://github.com/bsikar/fw-rpc) -- Freestanding zero-heap Zig RPC core shared across firmware and emulator
+- [`bsikar/zig-mcp`](https://github.com/bsikar/zig-mcp) -- Model Context Protocol (`2025-11-25`) server library in Zig (stdio and Streamable HTTP/SSE)
+- [`bsikar/fw-pdf`](https://github.com/bsikar/fw-pdf) -- Freestanding zero-heap Zig PDF 1.7/2.0 and DjVu renderer
+- [`bsikar/fw-translate`](https://github.com/bsikar/fw-translate) -- Offline manga/comic translation runtime (Cortex-M85 / Ethos-U55) and model tools
 
 ## Other Projects
 
-- [**`bsikar/mr18-openwrt`**](https://github.com/bsikar/mr18-openwrt) — OpenWrt JTAG bring-up on the Cisco Meraki MR18 (`QCA9558`/`AR9344`, `AR8035` PHY) with a persistent RGMII RX clock timing fix.
-- [**`Locked-Inc/STAR`**](https://github.com/Locked-Inc/STAR) — Distributed robotics system combining custom hardware, embedded motor-control firmware, and autonomous navigation.
+- [`bsikar/mr18-openwrt`](https://github.com/bsikar/mr18-openwrt) -- OpenWrt JTAG bring-up on the Cisco Meraki MR18 (`QCA9558`/`AR9344`, `AR8035` PHY) with a persistent RGMII RX clock timing fix
+- [`Locked-Inc/STAR`](https://github.com/Locked-Inc/STAR) -- Distributed robotics platform combining custom hardware, motor-control firmware, and autonomous navigation
